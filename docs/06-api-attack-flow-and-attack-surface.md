@@ -57,27 +57,27 @@
 
 - 로그인 요청에서 사용자 입력값 검증 여부 확인
 - 비밀번호 검증 및 인증 처리 흐름 확인
-- JWT 발급 및 Cookie 보안 속성 확인
+- JWT 발급 및 쿠키 보안 속성 확인
 - 인증 사용자 정보 응답에 불필요한 정보가 포함되는지 확인
 
 **잠재적 공격 표면**
 
-- Brute Force
+- 무차별 대입 공격
 - Credential Stuffing
-- Authentication Bypass
-- JWT Validation Issues
-- Cookie Security Misconfiguration
-- Sensitive Information Exposure
+- 인증 우회
+- JWT 유효성
+- 쿠키 보안 오설정
+- 민감 정보 노출
 
 ### 3.2 MemberController
 
-**Base Path:** `/api/members`
+**기본 경로:** `/api/members`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | POST | `/api/members/register` | SignupRequestDTO | ResponseEntity | 회원가입 |
 
-**Security Analysis**
+**보안 분석**
 
 - 회원가입 입력값 검증
 - 이메일 및 계정 중복 확인
@@ -85,19 +85,18 @@
 - 사용자 권한(Role) 초기 설정
 - 사용자 입력값의 DB 전달 과정 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
-- Improper Input Validation
-- Weak Password Policy
-- Mass Assignment
+- 부적절한 입력값 검증
+- 약한 패스워드 정책
 - SQL Injection
-- Sensitive Information Exposure
+- 민감 정보 노출
 
 ### 3.3 RecipeController
 
-**Base Path:** `/api/recipe`
+**기본 경로:** `/api/recipe`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | POST | `/api/recipe/write` | RecipeDTO | ResponseEntity | 레시피 등록 |
 | GET | `/api/recipe/getRecipes` | memberId (RequestParam) | List<RecipeDTO> | 사용자별 레시피 조회 |
@@ -105,7 +104,7 @@
 | PUT | `/api/recipe/{id}` | id, RecipeDTO | RecipeDTO | 레시피 수정 |
 | DELETE | `/api/recipe/{id}` | id (PathVariable) | ResponseEntity | 레시피 삭제 |
 
-**Security Analysis**
+**보안 분석**
 
 - `memberId` 요청값과 인증된 사용자 식별 정보의 관계 확인
 - 레시피 조회 시 공개 범위 및 소유권 검증 확인
@@ -113,20 +112,19 @@
 - RecipeDTO의 입력 필드가 서버에서 적절하게 제한되는지 확인
 - 반환 데이터에 작성자 개인정보 등 불필요한 정보가 포함되는지 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
 - IDOR / BOLA
 - Broken Access Control
-- Mass Assignment
-- Improper Input Validation
+- 부적절한 입력값
 - Stored XSS (사용자 입력값이 화면에 출력되는 경우)
-- Unauthorized Data Modification
+- 허가되지 않은 데이터 수정
 
 ### 3.4 BeanController
 
-**Base Path:** `/api/beans`
+**기본 경로:** `/api/beans`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | POST | `/api/beans` | BeanDTO | BeanDTO | 원두 정보 등록 |
 | GET | `/api/beans` | keyword (Optional) | List<BeanDTO> | 원두 목록 조회 |
@@ -134,7 +132,7 @@
 | PUT | `/api/beans/{id}` | id, BeanDTO | BeanDTO | 원두 정보 수정 |
 | DELETE | `/api/beans/{id}` | id (PathVariable) | ResponseEntity | 원두 정보 삭제 |
 
-**Security Analysis**
+**보안 분석**
 
 - 원두 등록 및 수정 권한 확인
 - PathVariable의 식별자 검증
@@ -142,19 +140,19 @@
 - BeanDTO의 검증 및 DB 처리 과정 확인
 - 원두 정보의 공개 범위 및 수정 권한 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
 - IDOR / BOLA
 - SQL Injection
 - Stored XSS
-- Improper Input Validation
-- Unauthorized Data Modification
+- 부적절한 입력값 검증
+- 허가되지 않은 데이터 수정
 
 ### 3.5 RoasteryController
 
-**Base Path:** `/api/roasteries`
+**기본 경로:** `/api/roasteries`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | POST | `/api/roasteries` | RoasteryDTO | RoasteryDTO | 로스터리 등록 |
 | GET | `/api/roasteries` | keyword (Optional) | List<RoasteryDTO> | 로스터리 목록 조회 |
@@ -162,26 +160,26 @@
 | PUT | `/api/roasteries/{id}` | id, RoasteryDTO | RoasteryDTO | 로스터리 수정 |
 | DELETE | `/api/roasteries/{id}` | id (PathVariable) | ResponseEntity | 로스터리 삭제 |
 
-**Security Analysis**
+**보안 분석**
 
 - 로스터리 등록 및 수정 권한 확인
 - 식별자 기반 데이터 접근 제어 확인
 - 검색 키워드 처리 과정 확인
 - DTO 입력값 검증 및 응답 데이터 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
 - Broken Access Control
 - SQL Injection
 - Stored XSS
-- Improper Input Validation
-- Unauthorized Data Modification
+- 부적절한 입력값 검증
+- 허가되지 않은 데이터 수정
 
 ### 3.6 CoffeeOriginController
 
-**Base Path:** `/api/coffee-origins`
+**기본 경로:** `/api/coffee-origins`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | POST | `/api/coffee-origins` | 확인 필요 | 확인 필요 | 원산지 등록 |
 | GET | `/api/coffee-origins` | 확인 필요 | 확인 필요 | 원산지 목록 조회 |
@@ -189,14 +187,14 @@
 | GET | `/api/coffee-origins/options` | 확인 필요 | 확인 필요 | 선택 옵션 조회 |
 | PUT | `/api/coffee-origins/{id}` | 확인 필요 | 확인 필요 | 원산지 수정 |
 
-**Security Analysis**
+**보안 분석**
 
 - Controller 및 DTO의 실제 파라미터 확인
 - 등록 및 수정 권한 확인
 - 식별자 기반 데이터 조회 및 변경 과정 확인
 - 응답 데이터의 불필요한 정보 포함 여부 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
 - Broken Access Control
 - Improper Input Validation
@@ -207,60 +205,108 @@
 
 ### 3.7 DashBoardController
 
-**Base Path:** `/api/dashboard`
+**기본 경로:** `/api/dashboard`
 
-| Method | Endpoint | Input | Response | Main Function |
+| HTTP 메서드 | 엔드포인트 | 입력값 | 응답 | 주요 기능|
 |---|---|---|---|---|
 | GET | `/api/dashboard/overview` | 확인 필요 | 확인 필요 | 대시보드 요약 정보 |
 | GET | `/api/dashboard/recent-records` | 확인 필요 | 확인 필요 | 최근 활동 정보 |
 
-**Security Analysis**
+**보안 분석**
 
 - 대시보드 정보의 사용자별 분리 여부
 - 관리자 전용 정보 포함 여부
 - 최근 활동 데이터에 다른 사용자의 정보가 포함되는지 확인
 - 응답 데이터에 개인정보 및 내부 정보가 포함되는지 확인
 
-**Potential Attack Surface**
+**잠재적 공격 표면**
 
 - Broken Access Control
 - IDOR / BOLA
-- Sensitive Information Exposure
-- Excessive Data Exposure
+- 민감 정보 노출
+- 과도한 데이터 노출
 
-## 4. Common Attack Surface
+## 4. 공통 공격 표면
 
 API 전반에서 공통적으로 검토할 보안 항목은 다음과 같다.
 
-| Category | Analysis Target | Related Security Risk |
+| 카테고리 | 분석 대상 | 관련 보안 위험 |
 |---|---|---|
-| Authentication | JWT 및 Cookie 인증 처리 | Authentication Bypass |
-| Authorization | 사용자 및 관리자 권한 검증 | Broken Access Control |
-| Input Validation | RequestBody, RequestParam, PathVariable | Injection, Improper Input Validation |
-| Data Exposure | API Response 및 DTO | Sensitive Information Exposure |
-| Resource Ownership | 사용자별 데이터 접근 | IDOR / BOLA |
-| Session Management | JWT 만료 및 Cookie 설정 | Session Management Issues |
-| Error Handling | 예외 메시지 및 오류 응답 | Information Disclosure |
-| HTTP Configuration | CORS, CSRF, Security Headers | Security Misconfiguration |
+| 인증 | JWT 및 Cookie 인증 처리 | 인증 우회 |
+| 인가 | 사용자 및 관리자 권한 검증 | Broken Access Control |
+| 입력값 검증 | RequestBody, RequestParam, PathVariable | Injection, 부적절한 입력값 검증 |
+| 데이터 노출 | API Response 및 DTO | 민감 정보 노출 |
+| 자원의 소유 | 사용자별 데이터 접근 | IDOR / BOLA |
+| 세션 관리 | JWT 만료 및 Cookie 설정 | 세선 관리 이슈 |
+| 에러 처리 | 예외 메시지 및 오류 응답 | 정보 노출 |
+| HTTP 설정 | CORS, CSRF, Security Headers | 보안 오설정 |
 
-## 5. Dynamic Security Test Candidates
+## 5. 동적 보안 분석 대상 (Dynamic Security Assessment Targets)
 
-아래 항목은 실제 취약점으로 확정된 사항이 아니라, 소스 코드 분석을 통해 도출한 테스트 후보이다.
+### 5.1 목적
+
+본 항목은 CoffeeWriter 애플리케이션의 소스 코드 분석을 통해 도출한 주요 보안 테스트 후보를 정의한다.
+
+인증, 인가, 입력값 검증 및 오류 처리 등 웹 애플리케이션의 핵심 보안 영역을 중심으로 동적 테스트를 수행한다.
+
+아래 항목은 실제 취약점으로 확정된 사항이 아니며, 테스트 수행 전 모든 항목의 상태는 `Not Tested`로 관리한다.
+
+### 5.2 Authentication - 인증 검증
 
 | Test ID | Target | Test Scenario | Expected Security Behavior | Status |
 |---|---|---|---|---|
-| API-001 | Recipe API | 비로그인 상태에서 비공개 데이터 조회 | 인증 또는 접근 거부 | Not Tested |
-| API-002 | Recipe API | 다른 사용자의 memberId 전달 | 타 사용자 비공개 데이터 접근 차단 | Not Tested |
-| API-003 | Recipe API | 다른 사용자의 Recipe ID로 수정 시도 | 소유권 검증 및 접근 거부 | Not Tested |
-| API-004 | Recipe API | 다른 사용자의 Recipe ID로 삭제 시도 | 소유권 검증 및 접근 거부 | Not Tested |
-| API-005 | Bean API | 비정상적인 PathVariable 전달 | 적절한 오류 처리 | Not Tested |
-| API-006 | Bean API | 검색 키워드에 특수문자 입력 | 안전한 입력 처리 | Not Tested |
-| API-007 | Member API | 회원가입 시 비정상적인 입력값 전달 | 서버 측 검증 수행 | Not Tested |
-| API-008 | Dashboard API | 일반 사용자로 관리자 정보 조회 | 권한에 따른 접근 제한 | Not Tested |
-| API-009 | Auth API | 잘못되거나 만료된 JWT 전달 | 인증 실패 처리 | Not Tested |
-| API-010 | Common API | 오류 상황에서 내부 예외 정보 노출 확인 | 민감한 내부 정보 비노출 | Not Tested |
+| AUTH-001 | Auth API | 비로그인 상태에서 인증이 필요한 API 요청 | 인증되지 않은 요청 차단 | Not Tested |
+| AUTH-002 | Auth API | 잘못되거나 변조된 JWT 전달 | 인증 실패 처리 | Not Tested |
+| AUTH-003 | Auth API | 만료된 JWT 전달 | 만료된 토큰을 통한 접근 차단 | Not Tested |
 
-## 6. Evidence Collection
+### 5.3 Authorization - 인가 및 접근 제어
+
+| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+|---|---|---|---|---|
+| AUTHZ-001 | Recipe API | 다른 사용자의 memberId를 전달하여 레시피 조회 | 타 사용자 비공개 데이터 접근 차단 | Not Tested |
+| AUTHZ-002 | Recipe API | 다른 사용자의 Recipe ID로 상세 조회 | 소유권에 따른 접근 제한 | Not Tested |
+| AUTHZ-003 | Recipe API | 다른 사용자의 Recipe ID로 수정 시도 | 소유권 검증 및 수정 차단 | Not Tested |
+| AUTHZ-004 | Recipe API | 다른 사용자의 Recipe ID로 삭제 시도 | 소유권 검증 및 삭제 차단 | Not Tested |
+| AUTHZ-005 | Dashboard API | 일반 사용자 계정으로 관리자 정보 조회 | 관리자 권한이 필요한 정보에 대한 접근 차단 | Not Tested |
+
+### 5.4 Input Validation - 입력값 검증
+
+| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+|---|---|---|---|---|
+| INPUT-001 | Member API | 회원가입 시 필수 입력값 누락 또는 잘못된 형식 전달 | 서버 측 입력값 검증 및 요청 거부 | Not Tested |
+| INPUT-002 | Bean API | 검색 키워드에 특수문자 및 SQL 구문 형태의 문자열 입력 | SQL Injection 방지 및 안전한 검색 처리 | Not Tested |
+| INPUT-003 | Recipe API | 레시피 작성 및 수정 시 비정상적인 입력값 전달 | 입력값 검증 및 안전한 데이터 처리 | Not Tested |
+
+### 5.5 Error Handling - 오류 처리
+
+| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+|---|---|---|---|---|
+| ERROR-001 | Common API | 잘못된 요청 또는 존재하지 않는 리소스 접근 | 적절한 HTTP 상태 코드 반환 및 내부 예외 정보 비노출 | Not Tested |
+
+### 5.6 테스트 수행 및 증거 관리
+
+각 테스트는 다음 절차에 따라 수행한다.
+
+1. 테스트 대상 API와 요청 조건 확인
+2. Burp Suite 또는 Postman을 이용한 HTTP 요청 전송
+3. 서버 응답 코드 및 응답 데이터 확인
+4. 기대한 보안 동작과 실제 결과 비교
+5. 요청, 응답 및 테스트 결과 저장
+6. 취약점이 확인된 경우 Finding 보고서 작성
+
+테스트 결과는 다음 상태로 관리한다.
+
+| Status | Description |
+|---|---|
+| Not Tested | 테스트 미실시 |
+| Pass | 기대한 보안 동작 확인 |
+| Fail | 기대한 보안 동작을 충족하지 못함 |
+| Needs Review | 추가 검증 필요 |
+| Not Applicable | 테스트 대상에 적용되지 않음 |
+
+실제 취약점으로 확인되지 않은 테스트는 Findings에 등록하지 않는다. 정상적으로 통과한 테스트와 실패한 테스트의 요청 및 응답 증거는 Evidence에 보관한다.
+
+## 6. 증거 수집
 
 분석 및 테스트 과정에서 확보한 증거는 `evidence/` 디렉터리에 저장한다.
 
@@ -276,7 +322,7 @@ API 전반에서 공통적으로 검토할 보안 항목은 다음과 같다.
 
 증거 자료에 포함된 JWT, 비밀번호, 개인정보 및 기타 인증 정보는 저장 전에 마스킹한다.
 
-## 7. Analysis Limitations
+## 7. 분석의 한계점
 
 본 문서는 Controller 및 관련 소스 코드에서 확인한 API 구조를 기반으로 작성한다.
 
@@ -291,8 +337,7 @@ API 전반에서 공통적으로 검토할 보안 항목은 다음과 같다.
 
 잠재적인 공격 표면은 실제 취약점과 동일한 의미가 아니며, 취약점 판정은 재현 결과와 보안 영향을 근거로 수행한다.
 
-## 8. Conclusion
-
+## 8. 결론
 CoffeeWriter의 주요 Controller를 기준으로 API 요청 및 응답 구조와 잠재적인 공격 표면을 식별하였다.
 
 특히 사용자별 리소스 접근이 발생하는 Recipe API와 사용자 인증 정보를 처리하는 Auth API는 우선적인 검증 대상으로 분류하였다.
