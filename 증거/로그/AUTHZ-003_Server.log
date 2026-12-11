@@ -1,0 +1,31 @@
+2026-12-11T16:34:53.205+09:00 DEBUG 18968 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Securing DELETE /api/recipe/7
+2026-12-11T16:34:53.206+09:00 DEBUG 18968 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Secured DELETE /api/recipe/7
+2026-12-11T16:34:53.211+09:00 DEBUG 18968 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        r1_0.id 
+    from
+        recipe r1_0 
+    left join
+        member m1_0 
+            on m1_0.id=r1_0.member_id 
+    where
+        r1_0.id=? 
+        and m1_0.id=? 
+    limit
+        ?
+Hibernate: 
+    select
+        r1_0.id 
+    from
+        recipe r1_0 
+    left join
+        member m1_0 
+            on m1_0.id=r1_0.member_id 
+    where
+        r1_0.id=? 
+        and m1_0.id=? 
+    limit
+        ?
+2026-12-11T16:34:53.211+09:00 TRACE 18968 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-11T16:34:53.211+09:00 TRACE 18968 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [18]
+2026-12-11T16:34:53.211+09:00 TRACE 18968 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]

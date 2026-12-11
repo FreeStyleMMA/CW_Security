@@ -1,0 +1,115 @@
+2026-12-10T11:26:35.335+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/recipe/getMyRecipes
+2026-12-10T11:26:35.338+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/recipe/getMyRecipes
+2026-12-10T11:26:35.347+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        r1_0.id,
+        r1_0.bean_id,
+        r1_0.created_at,
+        r1_0.dose,
+        r1_0.ebr,
+        r1_0.espresso_output,
+        r1_0.extract_second,
+        r1_0.grinding_size,
+        r1_0.member_id,
+        r1_0.note,
+        r1_0.rating,
+        r1_0.temperature 
+    from
+        recipe r1_0 
+    left join
+        member m1_0 
+            on m1_0.id=r1_0.member_id 
+    where
+        m1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.bean_id,
+        r1_0.created_at,
+        r1_0.dose,
+        r1_0.ebr,
+        r1_0.espresso_output,
+        r1_0.extract_second,
+        r1_0.grinding_size,
+        r1_0.member_id,
+        r1_0.note,
+        r1_0.rating,
+        r1_0.temperature 
+    from
+        recipe r1_0 
+    left join
+        member m1_0 
+            on m1_0.id=r1_0.member_id 
+    where
+        m1_0.id=?
+2026-12-10T11:26:35.348+09:00 TRACE 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-10T11:26:35.352+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        m1_0.id,
+        m1_0.email,
+        m1_0.member_id,
+        m1_0.nickname,
+        m1_0.password,
+        m1_0.role 
+    from
+        member m1_0 
+    where
+        m1_0.id=?
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.email,
+        m1_0.member_id,
+        m1_0.nickname,
+        m1_0.password,
+        m1_0.role 
+    from
+        member m1_0 
+    where
+        m1_0.id=?
+2026-12-10T11:26:35.353+09:00 TRACE 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-10T11:26:35.355+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.coffee_origin_id,
+        b1_0.created_at,
+        b1_0.description,
+        b1_0.name,
+        b1_0.nick_name,
+        b1_0.origin_country,
+        b1_0.origin_region,
+        b1_0.roast_date,
+        b1_0.roast_level,
+        b1_0.roastery_id,
+        b1_0.updated_at,
+        b1_0.verification_status 
+    from
+        bean b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.coffee_origin_id,
+        b1_0.created_at,
+        b1_0.description,
+        b1_0.name,
+        b1_0.nick_name,
+        b1_0.origin_country,
+        b1_0.origin_region,
+        b1_0.roast_date,
+        b1_0.roast_level,
+        b1_0.roastery_id,
+        b1_0.updated_at,
+        b1_0.verification_status 
+    from
+        bean b1_0 
+    where
+        b1_0.id=?
+2026-12-10T11:26:35.355+09:00 TRACE 412 --- [coffeewriter-api] [0.0-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-10T11:27:46.819+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/recipe/getMyRecipes
+2026-12-10T11:27:46.820+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T11:27:46.821+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+2026-12-10T11:27:46.829+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-12-10T11:27:46.829+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /error
+2026-12-10T11:27:46.833+09:00 DEBUG 412 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext

@@ -1,0 +1,49 @@
+
+
+1. ' UNION SELECT NULL -- 구문에 대한 바인딩로그
+
+2026-12-11T21:38:58.187+09:00 DEBUG 18848 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/beans?keyword=test%27+UNION+SELECT+NULL+--
+2026-12-11T21:38:58.188+09:00 DEBUG 18848 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/beans?keyword=test%27+UNION+SELECT+NULL+--
+2026-12-11T21:38:58.194+09:00 DEBUG 18848 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.coffee_origin_id,
+        b1_0.created_at,
+        b1_0.description,
+        b1_0.name,
+        b1_0.nick_name,
+        b1_0.origin_country,
+        b1_0.origin_region,
+        b1_0.roast_date,
+        b1_0.roast_level,
+        b1_0.roastery_id,
+        b1_0.updated_at,
+        b1_0.verification_status 
+    from
+        bean b1_0 
+    where
+        upper(b1_0.name) like upper(?) escape '\\' 
+        or upper(b1_0.nick_name) like upper(?) escape '\\'
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.coffee_origin_id,
+        b1_0.created_at,
+        b1_0.description,
+        b1_0.name,
+        b1_0.nick_name,
+        b1_0.origin_country,
+        b1_0.origin_region,
+        b1_0.roast_date,
+        b1_0.roast_level,
+        b1_0.roastery_id,
+        b1_0.updated_at,
+        b1_0.verification_status 
+    from
+        bean b1_0 
+    where
+        upper(b1_0.name) like upper(?) escape '\\' 
+        or upper(b1_0.nick_name) like upper(?) escape '\\'
+2026-12-11T21:38:58.194+09:00 TRACE 18848 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [%test' UNION SELECT NULL --%]
+2026-12-11T21:38:58.194+09:00 TRACE 18848 --- [coffeewriter-api] [.0-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [%test' UNION SELECT NULL --%]
+2026-12-11T21:38:58.201+09:00 DEBUG 18848 --- [coffeewriter-api] [.0-8080-exec-10] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext

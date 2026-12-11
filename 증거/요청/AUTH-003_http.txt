@@ -1,0 +1,66 @@
+[Request]
+
+GET /api/recipe/getMyRecipes HTTP/1.1
+
+Host: 192.168.1S1.1:8080
+
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
+
+Accept: application/json, text/plain, */*
+
+Accept-Language: en-US,en;q=0.9
+
+Accept-Encoding: gzip, deflate, br
+
+Origin: http://192.168.171.1:5173
+
+Connection: keep-alive
+
+Referer: http://192.168.171.1:5173/
+
+Cookie: accessToken=eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI5IiwidGVzdGwiOjE3OTY4Njk1NzgwNDQsInJvbGUiOiJST0xFX1VTRVIiLCJpYXQiOjE3OTY4Njk1NzgsImV4cCI6MTc5Njg2OTYzOH0.zctj4ksWSkiS_2sP-Na5QEW-x5pBaCIQ7s2QRKqnjhKwEXpv3acie1qNxoyVpRUYnyCh4P4qMJiCz0FMdeLd4g
+
+
+
+
+
+[Response]
+
+
+HTTP/1.1 403 
+
+Vary: Origin
+
+Vary: Access-Control-Request-Method
+
+Vary: Access-Control-Request-Headers
+
+Access-Control-Allow-Origin: http://192.168.171.1:5173
+
+Access-Control-Allow-Credentials: true
+
+X-Content-Type-Options: nosniff
+
+X-XSS-Protection: 0
+
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+Pragma: no-cache
+
+Expires: 0
+
+X-Frame-Options: DENY
+
+Content-Type: application/json;charset=UTF-8
+
+Date: Thu, 10 Dec 2026 02:27:46 GMT
+
+Keep-Alive: timeout=60
+
+Connection: keep-alive
+
+Content-Length: 112
+
+
+
+{"timestamp":"2026-12-10T02:27:46.831+00:00","status":403,"error":"Forbidden","path":"/api/recipe/getMyRecipes"}

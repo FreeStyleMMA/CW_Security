@@ -1,0 +1,3 @@
+2026-12-11T20:54:26.202+09:00 DEBUG 18848 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /api/members/register
+2026-12-11T20:54:26.203+09:00 DEBUG 18848 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /api/members/register
+2026-12-11T20:54:26.206+09:00 DEBUG 18848 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext

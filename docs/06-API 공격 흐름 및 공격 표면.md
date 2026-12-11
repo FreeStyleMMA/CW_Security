@@ -253,33 +253,33 @@ API 전반에서 공통적으로 검토할 보안 항목은 다음과 같다.
 
 ### 5.2 Authentication - 인증 검증
 
-| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+| Test ID | Target | 테스트 시나리오 | 예상 결과 | 실제 관찰 결과 | 현재 상태 |
 |---|---|---|---|---|
-| AUTH-001 | Auth API | 비로그인 상태에서 인증이 필요한 API 요청 | 인증되지 않은 요청 차단 | Not Tested |
-| AUTH-002 | Auth API | 잘못되거나 변조된 JWT 전달 | 인증 실패 처리 | Not Tested |
-| AUTH-003 | Auth API | 만료된 JWT 전달 | 만료된 토큰을 통한 접근 차단 | Not Tested |
+| AUTH-001 | Auth API | 비로그인 상태에서 인증이 필요한 API 요청 | 인증되지 않은 요청 차단 | 403 Forbidden | Pass |  
+| AUTH-002 | Auth API | 잘못되거나 변조된 JWT 전달 | 인증 실패 처리 | 403 Forbidden | Pass |
+| AUTH-003 | Auth API | 만료된 JWT 전달 | 만료된 토큰을 통한 접근 차단 | 403 Forbidden | Pass |
 
 ### 5.3 Authorization - 인가 및 접근 제어
 
-| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+| Test ID | Target | 테스트 시나리오 | 예상 결과 | 실제 관찰 결과 | 현재 상태 |
 |---|---|---|---|---|
-| AUTHZ-001 | Recipe API | 다른 사용자의 memberId를 전달하여 레시피 조회 | 타 사용자 비공개 데이터 접근 차단 | Not Tested |
-| AUTHZ-002 | Recipe API | 다른 사용자의 Recipe ID로 상세 조회 | 소유권에 따른 접근 제한 | Not Tested |
-| AUTHZ-003 | Recipe API | 다른 사용자의 Recipe ID로 수정 시도 | 소유권 검증 및 수정 차단 | Not Tested |
-| AUTHZ-004 | Recipe API | 다른 사용자의 Recipe ID로 삭제 시도 | 소유권 검증 및 삭제 차단 | Not Tested |
-| AUTHZ-005 | Dashboard API | 일반 사용자 계정으로 관리자 정보 조회 | 관리자 권한이 필요한 정보에 대한 접근 차단 | Not Tested |
+| AUTHZ-001 | Recipe API | 다른 사용자의 memberId를 전달하여 레시피 조회 | 타 사용자 비공개 데이터 접근 차단 | 인증 구조 개선으로 memberId 파라미터 삭제, 서버단 토큰에서 추출 방식으로 개선 | Pass |
+| AUTHZ-002 | Recipe API | 다른 사용자 소유의 Recipe ID로 상세 조회 | 소유권에 따른 접근 제한 | Pass |
+| AUTHZ-003 | Recipe API | 다른 사용자 소유의 Recipe ID로 삭제 시도 | 소유권 검증 및 삭제 차단 | Pass |
+| AUTHZ-004 | Dashboard API | 일반 사용자 계정으로 관리자 정보 조회 | 관리자 권한이 필요한 정보에 대한 접근 차단 | Not Tested |
 
 ### 5.4 Input Validation - 입력값 검증
 
-| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+| Test ID | Target | 테스트 시나리오 | 예상 결과 | 실제 관찰 결과 | 현재 상태 |
 |---|---|---|---|---|
-| INPUT-001 | Member API | 회원가입 시 필수 입력값 누락 또는 잘못된 형식 전달 | 서버 측 입력값 검증 및 요청 거부 | Not Tested |
-| INPUT-002 | Bean API | 검색 키워드에 특수문자 및 SQL 구문 형태의 문자열 입력 | SQL Injection 방지 및 안전한 검색 처리 | Not Tested |
-| INPUT-003 | Recipe API | 레시피 작성 및 수정 시 비정상적인 입력값 전달 | 입력값 검증 및 안전한 데이터 처리 | Not Tested |
+| INPUT-001 | Member API | 회원가입 시 필수 입력값 누락 또는 잘못된 형식 전달 | 서버 측 입력값 검증 및 요청 거부 | Pass |
+| INPUT-002 | Bean API | 검색 키워드에 특수문자 및 SQL 구문 형태의 문자열 입력 | SQL Injection 방지 및 안전한 검색 처리 | Pass |
+| INPUT-003 | Bean API | 검색 키워드에 UNION SELECT 관련 SQL 구문 형태의 문자열 입력 | UNION SELECT 베이스의 SQL Injection 방지 및 안전한 검색 처리 | Pass |
+| INPUT-004 | Recipe API | 레시피 작성 및 수정 시 비정상적인 입력값 전달 | 입력값 검증 및 안전한 데이터 처리 | Not Tested |
 
 ### 5.5 Error Handling - 오류 처리
 
-| Test ID | Target | Test Scenario | Expected Security Behavior | Status |
+| Test ID | Target | 테스트 시나리오 | 예상 결과 | 실제 관찰 결과 | 현재 상태 |
 |---|---|---|---|---|
 | ERROR-001 | Common API | 잘못된 요청 또는 존재하지 않는 리소스 접근 | 적절한 HTTP 상태 코드 반환 및 내부 예외 정보 비노출 | Not Tested |
 

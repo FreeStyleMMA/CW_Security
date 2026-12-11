@@ -1,0 +1,31 @@
+# AUTH-001 - 인증되지 않은 API  접근
+
+## 1. 테스트 정보
+- Test ID : AUTH-001
+- Target  : GET /api/recipe/getMyRecipies
+- 카테고리 : Authentication
+- 활용 도구 : Burp Suite Repeater
+- 현재 상태 : Needs Review
+
+## 2. 테스트 목표
+인증되지 않은 클라이언트가 인증이 필요한 recipe API에 접근이 가능한지 여부를 확인.
+
+## 3. 테스트 조건
+- JWT Cookie: 제거
+- Authorization Header : 제거
+- 인증 상태 : 미인증
+
+## 4. 관찰 결과
+- HTTP 상태 코드 : 403 Forbidden
+- 응답 BODY : 
+{"timestamp":"2026-12-10T02:06:37.510+00:00","status":403,"error":"Forbidden","path":"/api/recipe/getMyRecipes"}
+- Spring Security 로그 : 
+2026-12-10T10:05:33.593+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+
+## 5. 분석
+API는 HTTP 403 상태코드를 반환하며 인증이 되지 않은 사용자의 접근을 차단한다. 
+보안 정책 의도에 따라 잘 적용되어 있는 것을 확인할 수 있다. 
+
+## 6. 결론
+상태 : Pass
+보안 설정에 따라 인증되지 않은 사용자의 접근 차단 확인.  

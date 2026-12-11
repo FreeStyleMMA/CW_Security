@@ -1,0 +1,64 @@
+[Request]
+GET /api/beans?keyword=%60 HTTP/1.1
+
+Host: 192.168.171.1:8080
+
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
+
+Accept: application/json, text/plain, */*
+
+Accept-Language: en-US,en;q=0.9
+
+Accept-Encoding: gzip, deflate, br
+
+Origin: http://192.168.171.1:5173
+
+Connection: keep-alive
+
+Referer: http://192.168.171.1:5173/
+
+Priority: u=0
+
+
+
+
+[Response]
+
+
+HTTP/1.1 200 
+
+Vary: Origin
+
+Vary: Access-Control-Request-Method
+
+Vary: Access-Control-Request-Headers
+
+Access-Control-Allow-Origin: http://192.168.171.1:5173
+
+Access-Control-Allow-Credentials: true
+
+X-Content-Type-Options: nosniff
+
+X-XSS-Protection: 0
+
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+Pragma: no-cache
+
+Expires: 0
+
+X-Frame-Options: DENY
+
+Content-Type: application/json;charset=UTF-8
+
+Date: Fri, 11 Dec 2026 12:51:34 GMT
+
+Keep-Alive: timeout=60
+
+Connection: keep-alive
+
+Content-Length: 2
+
+
+
+[]

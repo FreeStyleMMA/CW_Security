@@ -1,0 +1,24 @@
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/recipe/getMyRecipes
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/auth
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-12-10T10:05:32.565+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /error
+2026-12-10T10:05:32.566+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/auth
+2026-12-10T10:05:32.566+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:32.567+09:00 DEBUG 35144 --- [coffeewriter-api] [.0-8080-exec-10] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:32.570+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/auth
+2026-12-10T10:05:32.570+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/auth
+2026-12-10T10:05:32.571+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-6] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:33.593+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/recipe/getMyRecipes
+2026-12-10T10:05:33.593+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:33.593+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+2026-12-10T10:05:33.594+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-12-10T10:05:33.594+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /error
+2026-12-10T10:05:33.595+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:35.612+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/recipe/getMyRecipes
+2026-12-10T10:05:35.612+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-12-10T10:05:35.612+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+2026-12-10T10:05:35.612+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-12-10T10:05:35.612+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /error
+2026-12-10T10:05:35.613+09:00 DEBUG 35144 --- [coffeewriter-api] [0.0-8080-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
