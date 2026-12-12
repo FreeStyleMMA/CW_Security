@@ -1,7 +1,7 @@
-# AUTH-002 - 변조된 쿠키의 API 접근
+# AUTH-003 - 변조된 쿠키의 API 접근
 
 ## 1. 테스트 정보
-- Test ID : AUTH-002
+- Test ID : AUTH-003
 - Target  : GET /api/recipe/getMyRecipies
 - 카테고리 : Authentication
 - 활용 도구 : Burp Suite Repeater
